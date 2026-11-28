@@ -1,22 +1,23 @@
 #!/bin/sh
-# Gradle start script – requires gradle/wrapper/gradle-wrapper.jar
-# Generate with: gradle wrapper --gradle-version 8.11.1
+# Requires gradle/wrapper/gradle-wrapper.jar
+# Create it with: gradle wrapper --gradle-version 8.11.1
 
 APP_HOME=$(cd "$(dirname "$0")" && pwd -P)
-CLASSPATH=$APP_HOME/gradle/wrapper/gradle-wrapper.jar
+JAR="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
 
-if [ -n "$JAVA_HOME" ]; then
-  JAVACMD=$JAVA_HOME/bin/java
+if [ ! -f "$JAR" ]; then
+  echo "Missing $JAR"
+  echo "Run: gradle wrapper --gradle-version 8.11.1"
+  exit 1
+fi
+
+if [ -n "$JAVA_HOME" ] && [ -x "$JAVA_HOME/bin/java" ]; then
+  JAVACMD="$JAVA_HOME/bin/java"
 else
   JAVACMD=java
 fi
 
-if [ ! -f "$CLASSPATH" ]; then
-  echo "Missing gradle-wrapper.jar. Run: gradle wrapper --gradle-version 8.11.1" >&2
-  exit 1
-fi
-
 exec "$JAVACMD" -Xmx64m -Xms64m $JAVA_OPTS $GRADLE_OPTS \
-  -classpath "$CLASSPATH" \
+  -classpath "$JAR" \
   org.gradle.wrapper.GradleWrapperMain \
   "$@"
