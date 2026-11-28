@@ -72,16 +72,9 @@ import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.sin
 
-/**
- * Quies – single edge-to-edge screen.
- * Background is a slow-moving mesh gradient that the Liquid Glass dock refracts.
- * Uses official Kyant0 Backdrop APIs only (layerBackdrop + drawBackdrop + lens/blur/vibrancy).
- * Full liquid lens is gated behind API 33; older devices get a safe blurred dark-glass fallback.
- */
 @Composable
 fun QuiesApp() {
     val backdrop = rememberLayerBackdrop()
-
     var isPlaying by remember { mutableStateOf(true) }
     var progress by remember { mutableFloatStateOf(0.32f) }
 
@@ -98,26 +91,15 @@ fun QuiesApp() {
 
     Box(modifier = Modifier.fillMaxSize()) {
         MeshGradientBackground(
-            modifier = Modifier
-                .fillMaxSize()
-                .layerBackdrop(backdrop)
+            modifier = Modifier.fillMaxSize().layerBackdrop(backdrop)
         )
-
         QuiesTopBar(
-            modifier = Modifier
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .align(Alignment.TopCenter)
+            modifier = Modifier.fillMaxWidth().statusBarsPadding().align(Alignment.TopCenter)
         )
-
         SubtleWaveform(
             isPlaying = isPlaying,
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.Center)
-                .padding(horizontal = 48.dp)
+            modifier = Modifier.fillMaxWidth().align(Alignment.Center).padding(horizontal = 48.dp)
         )
-
         LiquidGlassDock(
             backdrop = backdrop,
             title = "Midnight Drift",
@@ -126,14 +108,8 @@ fun QuiesApp() {
             isPlaying = isPlaying,
             onProgressChange = { progress = it },
             onPlayPause = { isPlaying = !isPlaying },
-            onPrevious = {
-                progress = 0f
-                isPlaying = true
-            },
-            onNext = {
-                progress = 0f
-                isPlaying = true
-            },
+            onPrevious = { progress = 0f; isPlaying = true },
+            onNext = { progress = 0f; isPlaying = true },
             modifier = Modifier
                 .fillMaxWidth()
                 .align(Alignment.BottomCenter)
@@ -155,13 +131,11 @@ private fun MeshGradientBackground(modifier: Modifier = Modifier) {
         ),
         label = "meshPhase"
     )
-
     Canvas(modifier = modifier) {
         val w = size.width
         val h = size.height
         drawRect(Color(0xFF07070F))
         val phase = t * 2f * PI.toFloat()
-
         fun blob(cx: Float, cy: Float, radius: Float, color: Color) {
             drawCircle(
                 brush = Brush.radialGradient(
@@ -173,7 +147,6 @@ private fun MeshGradientBackground(modifier: Modifier = Modifier) {
                 center = Offset(cx, cy)
             )
         }
-
         blob(w * (0.25f + 0.12f * sin(phase)), h * (0.30f + 0.08f * sin(phase * 0.7f + 1f)), w * 0.55f, Color(0xFF1A237E).copy(alpha = 0.55f))
         blob(w * (0.75f + 0.10f * sin(phase * 0.9f + 2f)), h * (0.55f + 0.10f * sin(phase * 1.1f)), w * 0.50f, Color(0xFF4A148C).copy(alpha = 0.50f))
         blob(w * (0.45f + 0.15f * sin(phase * 0.6f + 0.5f)), h * (0.75f + 0.06f * sin(phase * 1.3f + 3f)), w * 0.45f, Color(0xFF00695C).copy(alpha = 0.45f))
@@ -204,17 +177,14 @@ private fun QuiesTopBar(modifier: Modifier = Modifier) {
                 letterSpacing = 3.sp
             )
         }
-
         Icon(
             imageVector = Icons.Outlined.Equalizer,
             contentDescription = "Sound settings",
             tint = Color.White.copy(alpha = 0.85f),
-            modifier = Modifier
-                .size(24.dp)
-                .clickable(
-                    interactionSource = remember { MutableInteractionSource() },
-                    indication = null
-                ) { }
+            modifier = Modifier.size(24.dp).clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null
+            ) { }
         )
     }
 }
@@ -231,18 +201,16 @@ private fun SubtleWaveform(isPlaying: Boolean, modifier: Modifier = Modifier) {
         ),
         label = "wavePhase"
     )
-
     Canvas(modifier = modifier.height(80.dp)) {
         val path = Path()
         val midY = size.height / 2f
         val amp = if (isPlaying) size.height * 0.28f else size.height * 0.08f
-        val steps = 80
-        for (i in 0..steps) {
-            val x = size.width * i / steps
+        for (i in 0..80) {
+            val x = size.width * i / 80
             val y = midY + sin(phase + i * 0.35f) * amp * sin(i * 0.08f + phase * 0.5f)
             if (i == 0) path.moveTo(x, y) else path.lineTo(x, y)
         }
-        drawPath(path = path, color = Color.White.copy(alpha = 0.18f), style = Stroke(width = 1.6f, cap = StrokeCap.Round))
+        drawPath(path, Color.White.copy(alpha = 0.18f), style = Stroke(width = 1.6f, cap = StrokeCap.Round))
     }
 }
 
@@ -261,7 +229,6 @@ private fun LiquidGlassDock(
 ) {
     val supportsLens = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
     val shape = RoundedCornerShape(32.dp)
-
     Box(
         modifier = modifier
             .drawBackdrop(
@@ -286,16 +253,12 @@ private fun LiquidGlassDock(
             .clip(shape)
             .padding(horizontal = 22.dp, vertical = 18.dp)
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
+        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Column {
-                Text(text = title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(title, color = Color.White, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(2.dp))
-                Text(text = artist, color = Color.White.copy(alpha = 0.65f), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(artist, color = Color.White.copy(alpha = 0.65f), fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-
             Column {
                 Slider(
                     value = progress,
@@ -307,32 +270,31 @@ private fun LiquidGlassDock(
                         inactiveTrackColor = Color.White.copy(alpha = 0.22f)
                     )
                 )
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text(text = formatTime(progress * 214f), color = Color.White.copy(alpha = 0.55f), fontSize = 11.sp)
-                    Text(text = "3:34", color = Color.White.copy(alpha = 0.55f), fontSize = 11.sp)
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(formatTime(progress * 214f), color = Color.White.copy(alpha = 0.55f), fontSize = 11.sp)
+                    Text("3:34", color = Color.White.copy(alpha = 0.55f), fontSize = 11.sp)
                 }
             }
-
             Row(
-                modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+                Modifier.fillMaxWidth().padding(top = 4.dp),
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 LiquidPressButton(onClick = onPrevious, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.Filled.SkipPrevious, contentDescription = "Previous", tint = Color.White.copy(alpha = 0.90f), modifier = Modifier.size(28.dp))
+                    Icon(Icons.Filled.SkipPrevious, "Previous", tint = Color.White.copy(alpha = 0.90f), modifier = Modifier.size(28.dp))
                 }
                 Spacer(Modifier.width(20.dp))
                 LiquidPressButton(onClick = onPlayPause, modifier = Modifier.size(64.dp), isPrimary = true) {
                     Icon(
                         if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
-                        contentDescription = if (isPlaying) "Pause" else "Play",
+                        if (isPlaying) "Pause" else "Play",
                         tint = Color.White,
                         modifier = Modifier.size(36.dp)
                     )
                 }
                 Spacer(Modifier.width(20.dp))
                 LiquidPressButton(onClick = onNext, modifier = Modifier.size(48.dp)) {
-                    Icon(Icons.Filled.SkipNext, contentDescription = "Next", tint = Color.White.copy(alpha = 0.90f), modifier = Modifier.size(28.dp))
+                    Icon(Icons.Filled.SkipNext, "Next", tint = Color.White.copy(alpha = 0.90f), modifier = Modifier.size(28.dp))
                 }
             }
         }
@@ -348,13 +310,9 @@ private fun LiquidPressButton(
 ) {
     val scale = remember { Animatable(1f) }
     val scope = rememberCoroutineScope()
-
     Box(
         modifier = modifier
-            .graphicsLayer {
-                scaleX = scale.value
-                scaleY = scale.value
-            }
+            .graphicsLayer { scaleX = scale.value; scaleY = scale.value }
             .clip(CircleShape)
             .then(if (isPrimary) Modifier.background(Color.White.copy(alpha = 0.12f), CircleShape) else Modifier)
             .clickable(
@@ -368,14 +326,10 @@ private fun LiquidPressButton(
                 onClick()
             },
         contentAlignment = Alignment.Center
-    ) {
-        content()
-    }
+    ) { content() }
 }
 
 private fun formatTime(seconds: Float): String {
     val total = seconds.toInt().coerceAtLeast(0)
-    val m = total / 60
-    val s = total % 60
-    return "%d:%02d".format(m, s)
+    return "%d:%02d".format(total / 60, total % 60)
 }
