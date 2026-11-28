@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.quies.app"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.quies.app"
@@ -53,8 +53,6 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.compose.animation:animation")
 
-    // Kyant0 Android Liquid Glass – 1.0.6 = Jetpack Compose (Android-native)
-    // https://github.com/Kyant0/AndroidLiquidGlass/releases/tag/1.0.6
     implementation("io.github.kyant0:backdrop:1.0.6")
     implementation("io.github.kyant0:shapes:1.2.0")
 
