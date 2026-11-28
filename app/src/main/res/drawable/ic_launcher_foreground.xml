@@ -4,28 +4,13 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <group
-        android:translateX="30"
-        android:translateY="30">
+    <group android:translateX="30" android:translateY="30">
         <path
-            android:pathData="M24,4
-                C13,4 4,13 4,24
-                C4,35 13,44 24,44
-                C35,44 44,35 44,24
-                C44,13 35,4 24,4
-                Z
-                M24,8
-                C32.8,8 40,15.2 40,24
-                C40,32.8 32.8,40 24,40
-                C15.2,40 8,32.8 8,24
-                C8,15.2 15.2,8 24,8
-                Z"
+            android:pathData="M24,4 C13,4 4,13 4,24 C4,35 13,44 24,44 C35,44 44,35 44,24 C44,13 35,4 24,4 Z M24,8 C32.8,8 40,15.2 40,24 C40,32.8 32.8,40 24,40 C15.2,40 8,32.8 8,24 C8,15.2 15.2,8 24,8 Z"
             android:fillColor="#FFFFFF"
             android:fillType="evenOdd" />
         <path
-            android:pathData="M10,26
-                C15,16 24,12 32,16
-                C38,19 41,26 38,32"
+            android:pathData="M10,26 C15,16 24,12 32,16 C38,19 41,26 38,32"
             android:strokeWidth="3.2"
             android:strokeColor="#FFFFFF"
             android:strokeLineCap="round"
